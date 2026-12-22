@@ -1,0 +1,31 @@
+rdt.hub-category: ui-framework
+rdt.hub-category-name: UI Framework & Domain Model
+rdt.hub-order: 4
+rdt.plugin-key: kind-outline-port
+rdt.plugin-name: kind outline port
+rdt.plugin-subtitle: Turn parts of outline notes into kind instances, in place
+rdt.order: 1
+rdt.section: Overview
+title: $:/plugins/rimir/kind-outline-port/doc/overview
+type: text/vnd.tiddlywiki
+
+<$transclude $tiddler="$:/plugins/rimir/doc-template/templates/page">
+<$fill $name="body">
+
+!! What it does
+
+During a meeting you write one tiddler, mostly bullets. Afterwards (or right then) you pick parts of it: a decision people should hear about becomes a //note// whose `inform` field lists them, an action item becomes a //task//. ''kind outline port'' does that in place, on top of [[outline|$:/plugins/rimir/outline]]'s //Externalize//: the part moves into its own tiddler, the note transcludes it, so it reads as before.
+
+* //Externalize as <kind>// in the block menu: the part becomes a kind instance (title formula, defaults, `caption` = first line, `parent` = the note where allowed). One undo step.
+* Shift-Enter on a part: kind's field bar (and the ports handle) in the overlay's title bar.
+* Labels on typed parts: kind icon and caption plus the kind's stream-field values, also while reading.
+
+!! Settings
+
+|!Config |!Default |!Effect |
+|`$:/config/rimir/kind-outline-port/externalize-kinds` |`note task` |kind keys offered as //Externalize as …//, in this order |
+|`$:/config/rimir/kind-outline-port/overlay-bar` |`yes` |kind's bar (and port handle) in the part overlay |
+|`$:/config/rimir/kind-outline-port/labels` |`yes` |labels on typed parts |
+
+</$fill>
+</$transclude>

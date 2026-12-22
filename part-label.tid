@@ -1,0 +1,20 @@
+title: $:/plugins/rimir/kind-outline-port/part-label
+tags: $:/tags/rimir/outline/PartLabel
+type: text/vnd.tiddlywiki
+
+\whitespace trim
+\import [[$:/plugins/rimir/kind/engine]] [[$:/plugins/rimir/kind-outline-port/engine]]
+<!-- outline's label on a part (currentTiddler = the part): for kind instances the kind's icon and caption, then the
+     values of the kind's stream-fields (refs by their caption, shortened like kind's bar). Nothing for untyped parts.
+     Off with $:/config/rimir/kind-outline-port/labels = no. -->
+<%if [<currentTiddler>has[kind.type]] :filter[function[kport.on],[$:/config/rimir/kind-outline-port/labels]] %>
+<$let type-tid={{{ [function[kind.locate-type],{!!kind.type}] }}} max={{{ [[$:/config/rimir/kind/streambar-max-length]get[text]trim[]] ~[[20]] }}} inst=<<currentTiddler>>>
+<span class="kport-label-icon"><$text text={{{ [<type-tid>get[kind.icon]addsuffix[ ]] }}}/></span>
+<span class="kport-label-kind"><$text text={{{ [function[kind.type-label],<type-tid>] }}}/></span>
+<$list filter="[function[kind.stream-fields],<type-tid>]" variable="field-key">
+<$let v={{{ [function[kind.field-display-list],<type-tid>,<inst>,<field-key>] +[join[, ]] }}}>
+<%if [<v>!is[blank]] %><span class="kport-label-value"><$text text={{{ [function[kind.display],<v>,<max>addprefix[ · ]] }}}/></span><%endif%>
+</$let>
+</$list>
+</$let>
+<%endif%>

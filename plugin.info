@@ -1,0 +1,20 @@
+{
+    "title": "$:/plugins/rimir/kind-outline-port",
+    "description": "Bridge outline and kind (and ports): externalize bullets as kind instances, kind's field bar and port handle in the part overlay, labels on typed parts",
+    "name": "kind outline port",
+    "author": "rimir",
+    "version": "0.0.1",
+    "core-version": ">=5.4.0",
+    "source": "https://github.com/rimir-cc/tw-kind-outline-port",
+    "plugin-type": "plugin",
+    "list": "readme documentation settings changelog license",
+    "dependents": [
+        "$:/plugins/rimir/kind",
+        "$:/plugins/rimir/outline"
+    ],
+    "soft-dependents": [
+        "$:/plugins/rimir/ports",
+        "$:/plugins/rimir/doc-template",
+        "$:/plugins/rimir/theme"
+    ]
+}

@@ -1,0 +1,24 @@
+rdt.hub-category: ui-framework
+rdt.hub-category-name: UI Framework & Domain Model
+rdt.hub-order: 4
+rdt.plugin-key: kind-outline-port
+rdt.plugin-name: kind outline port
+rdt.plugin-subtitle: Turn parts of outline notes into kind instances, in place
+rdt.order: 6
+rdt.section: Dev workflow
+title: $:/plugins/rimir/kind-outline-port/doc/dev-workflow
+type: text/vnd.tiddlywiki
+
+<$transclude $tiddler="$:/plugins/rimir/doc-template/templates/page">
+<$fill $name="body">
+
+!! Tests
+
+`bin/tw test kind-outline-port` runs `test/test-kind-outline-port.js` (fixture kinds task, note, pinned; outline widget in a fresh wiki with kind, outline and this plugin copied in). The outline side (extension points) is tested in outline's own specs.
+
+!! Changing it
+
+Wikitext only: no restart needed for template changes, a reload is (plugin tiddlers are bundled at server start, so after editing the plugin files restart the server).
+
+</$fill>
+</$transclude>

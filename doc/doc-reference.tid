@@ -1,0 +1,34 @@
+rdt.hub-category: ui-framework
+rdt.hub-category-name: UI Framework & Domain Model
+rdt.hub-order: 4
+rdt.plugin-key: kind-outline-port
+rdt.plugin-name: kind outline port
+rdt.plugin-subtitle: Turn parts of outline notes into kind instances, in place
+rdt.order: 3
+rdt.section: Reference
+title: $:/plugins/rimir/kind-outline-port/doc/reference
+type: text/vnd.tiddlywiki
+
+<$transclude $tiddler="$:/plugins/rimir/doc-template/templates/page">
+<$fill $name="body">
+
+!! Block menu
+
+//Externalize as <kind caption>// appears right after //Externalize//, wherever outline offers Externalize (single bullets anywhere, ranges, blocks, headings), once per kind key of `$:/config/rimir/kind-outline-port/externalize-kinds` that names an existing kind.
+
+!! The new instance
+
+|!Field |!Value |
+|`kind.type` |the chosen kind |
+|title |the kind's title formula (`kind.create-title`) |
+|`text` |the part as outline externalizes it (a single bullet: its text, a blank line, its sub-bullets) |
+|`caption` |the part's first line as plain text |
+|`parent` |the note it came from, if the kind has a `parent` field and allows the note there |
+|other fields |the kind's defaults |
+
+!! Label
+
+`<icon> <kind caption> · <value> · …` for the kind's `kind.stream-fields` with a value (refs by caption, shortened to `$:/config/rimir/kind/streambar-max-length`). Untyped parts: none.
+
+</$fill>
+</$transclude>

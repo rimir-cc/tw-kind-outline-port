@@ -1,0 +1,25 @@
+title: $:/plugins/rimir/kind-outline-port/readme
+type: text/vnd.tiddlywiki
+
+! kind outline port
+
+Bridges [[outline|$:/plugins/rimir/outline]] and [[kind|$:/plugins/rimir/kind]] (and, if installed, [[ports|$:/plugins/rimir/ports]]): take notes as one long bullet list, then turn parts of it into kind instances (a note to inform people, a task) right where they are. The note keeps reading as one list.
+
+!! What it does
+
+* ''Externalize as <kind>'' — outline's block menu (Alt-Enter) offers //Externalize as Note//, //Externalize as Task// … next to //Externalize//. The selected bullet (with its sub-bullets), range or block moves into a new kind instance, created through kind: the kind's title formula and defaults apply, `caption` is the part's first line, `parent` is the note it came from (where the kind allows it). The note shows the part in place. Ctrl-Z takes all of it back.
+* ''kind's bar in the overlay'' — Shift-Enter on a part opens it over the note; its title bar shows kind's field bar (type or "+ type", fields, spawn ＋, Connections) and, with ports, the port handle: drag `inform` onto people in the dock.
+* ''Labels'' — every part that is a kind instance shows a small label at its right: the kind's icon and caption and the values of the kind's `kind.stream-fields` (e.g. //Task · open//). Also while you are just reading.
+
+Nothing is bound to particular kinds: which kinds are offered is a setting, labels come from each kind's own definition.
+
+!! Prerequisites
+
+* [[rimir/outline|$:/plugins/rimir/outline]] 0.0.27 or later and [[rimir/kind|$:/plugins/rimir/kind]]
+* optional: [[rimir/ports|$:/plugins/rimir/ports]] for the port handle
+
+!! Quick start
+
+# Set the kinds to offer in the settings tab (default: `note task`).
+# In a note, Ctrl-Click a bullet, Alt-Enter, //Externalize as Task//.
+# Shift-Enter on the bullet: edit status, inform, … in the overlay's bar. The label shows the state in the note.

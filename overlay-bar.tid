@@ -1,0 +1,15 @@
+title: $:/plugins/rimir/kind-outline-port/overlay-bar
+tags: $:/tags/rimir/outline/OverlayBar
+type: text/vnd.tiddlywiki
+
+\whitespace trim
+\import [[$:/plugins/rimir/kind-outline-port/engine]]
+<!-- In the title bar of outline's part overlay (currentTiddler = the part): kind's own tiddler bar (type, fields, spawn,
+     Connections; "+ type" on untyped parts as kind's settings say) and, with rimir/ports, the part's port handle.
+     Off with $:/config/rimir/kind-outline-port/overlay-bar = no. -->
+<%if [function[kport.on],[$:/config/rimir/kind-outline-port/overlay-bar]] %>
+<span class="kport-bar"><$transclude $tiddler="$:/plugins/rimir/kind/viewtemplate" $mode="inline"/></span>
+<%if [[$:/plugins/rimir/ports]has[plugin-type]] %>
+<$let ports-tid=<<currentTiddler>> ports-variant="overlay"><$transclude $tiddler="$:/plugins/rimir/ports/handle"/></$let>
+<%endif%>
+<%endif%>

@@ -1,0 +1,28 @@
+rdt.hub-category: ui-framework
+rdt.hub-category-name: UI Framework & Domain Model
+rdt.hub-order: 4
+rdt.plugin-key: kind-outline-port
+rdt.plugin-name: kind outline port
+rdt.plugin-subtitle: Turn parts of outline notes into kind instances, in place
+rdt.order: 4
+rdt.section: FAQ
+title: $:/plugins/rimir/kind-outline-port/doc/faq
+type: text/vnd.tiddlywiki
+
+<$transclude $tiddler="$:/plugins/rimir/doc-template/templates/page">
+<$fill $name="body">
+
+!! Why does the task not get the meeting as parent?
+
+The kind does not allow it there: it is a child kind whose `kind.parent-kinds` do not include the meeting's kind, or its `parent` field's `ref-types` exclude it, or it has no `parent` field. kind outline port never writes a value kind would flag as invalid.
+
+!! Can I make a part a kind instance later?
+
+Yes: plain //Externalize//, then Shift-Enter on the part and "+ type" in the overlay's bar (shown as kind's type selector settings say).
+
+!! What does Inline do with a task?
+
+outline asks first for parts that carry fields of their own: delete it (only if nothing else refers to it), keep it, or cancel.
+
+</$fill>
+</$transclude>

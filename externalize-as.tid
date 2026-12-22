@@ -1,0 +1,16 @@
+title: $:/plugins/rimir/kind-outline-port/externalize-as
+tags: $:/tags/rimir/outline/ExternalizeAs
+entries: [enlist{$:/config/rimir/kind-outline-port/externalize-kinds}] :filter[all[shadows+tiddlers]kind.type<currentTiddler>has[kind.fields]]
+caption: Externalize as <$text text={{{ [all[shadows+tiddlers]kind.type<entry>has[kind.fields]first[]get[kind.caption]!is[blank]] ~[<entry>] }}}/>
+prepare: <$importvariables filter="[[$:/plugins/rimir/kind/engine]] [[$:/plugins/rimir/kind-outline-port/engine]]"><$let draft="$:/temp/rimir/kind-outline-port/draft" type-tid={{{ [function[kport.type-tid],<entry>] }}}><$action-deletetiddler $tiddler=<<draft>>/><$action-setfield $tiddler=<<draft>> text=<<part-text>> caption=<<part-caption>>/><$list filter="[function[kport.parent-ok],<type-tid>,<host>]" variable="_"><$action-setfield $tiddler=<<draft>> parent=<<host>>/></$list><$transclude $variable="kind.apply-defaults-to" type-tid=<<type-tid>> target-tid=<<draft>>/></$let></$importvariables>
+type: text/vnd.tiddlywiki
+
+\import [[$:/plugins/rimir/kind/engine]] [[$:/plugins/rimir/kind-outline-port/engine]]
+<!-- Externalize as <kind> (outline's ExternalizeAs contract): one menu entry per kind key of
+     $:/config/rimir/kind-outline-port/externalize-kinds that exists. `prepare` (above) fills the draft: the part's text,
+     caption = its first line, parent = the host where the kind allows it (kport.parent-ok), the kind's defaults. These
+     actions then create the instance through kind (title formula, auto-children) and hand its title to outline. -->
+<$let draft="$:/temp/rimir/kind-outline-port/draft" type-tid={{{ [function[kport.type-tid],<entry>] }}}>
+<$transclude $variable="kind.finalize-create" kind-tid=<<type-tid>> kind-type-key=<<entry>> draft-tid=<<draft>> savetitle=<<created-state>>/>
+<$action-deletetiddler $tiddler=<<draft>>/>
+</$let>

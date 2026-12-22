@@ -1,0 +1,34 @@
+rdt.hub-category: ui-framework
+rdt.hub-category-name: UI Framework & Domain Model
+rdt.hub-order: 4
+rdt.plugin-key: kind-outline-port
+rdt.plugin-name: kind outline port
+rdt.plugin-subtitle: Turn parts of outline notes into kind instances, in place
+rdt.order: 2
+rdt.section: Architecture
+title: $:/plugins/rimir/kind-outline-port/doc/architecture
+type: text/vnd.tiddlywiki
+
+<$transclude $tiddler="$:/plugins/rimir/doc-template/templates/page">
+<$fill $name="body">
+
+!! Pieces
+
+kind outline port is wikitext only. It fills three extension points of outline (see outline's reference, //Extension points//):
+
+|!Tiddler |!Tag |!Role |
+|`externalize-as` |`$:/tags/rimir/outline/ExternalizeAs` |`entries` = the configured kinds that exist; `prepare` fills the draft `$:/temp/rimir/kind-outline-port/draft` (text, caption, parent if `kport.parent-ok`, `kind.apply-defaults-to`); the text runs `kind.finalize-create` with `savetitle` = outline's `<<created-state>>` |
+|`overlay-bar` |`$:/tags/rimir/outline/OverlayBar` |kind's `viewtemplate` for the part (its tiddler bar or "+ type") and, with ports, `ports/handle` (variant `overlay`) |
+|`part-label` |`$:/tags/rimir/outline/PartLabel` |kind icon + `kind.type-label` + `kind.field-display-list` of each `kind.stream-fields` entry, shortened by `kind.display` |
+|`engine` | |`kport.type-tid`, `kport.parent-ok` (the kind has a `parent` field; a child kind needs the host's kind in `kind.parent-kinds`; `ref-types` of `parent`, if any, must include it), `kport.on` (config switches) |
+
+!! Why a prepare step
+
+`kind.finalize-create` computes the new title in its `$basetitle` attribute, which TiddlyWiki evaluates when the action widgets render, before any of them runs. The draft therefore has to be complete before the create actions render: outline runs `prepare` first, then the main actions.
+
+!! Undo
+
+outline records every tiddler the actions write (the instance, kind's auto-children) and puts them into the undo step, so Ctrl-Z takes them back with the reference.
+
+</$fill>
+</$transclude>

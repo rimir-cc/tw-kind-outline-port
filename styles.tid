@@ -1,0 +1,21 @@
+title: $:/plugins/rimir/kind-outline-port/styles
+tags: $:/tags/Stylesheet
+type: text/vnd.tiddlywiki
+
+\rules except dash
+/* kind's tiddler bar inside outline's part overlay title bar: inline, not right-aligned like on a tiddler */
+.rr-ol-overlay-bar .kport-bar .kind-field-bar {
+	display: inline-flex;
+	margin: 0;
+	float: none;
+}
+
+/* The port handle in the overlay title bar: in the flow, not at a tiddler frame's edge */
+.rr-ol-overlay-bar .ports-handle--overlay {
+	position: static;
+	margin-left: 0.3em;
+}
+
+.kport-label-icon:empty {
+	display: none;
+}

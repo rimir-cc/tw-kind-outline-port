@@ -1,0 +1,9 @@
+title: $:/plugins/rimir/kind-outline-port/engine
+type: text/vnd.tiddlywiki
+
+\function kport.type-tid(key) [all[shadows+tiddlers]kind.type<key>has[kind.fields]first[]]
+\function kport.parent-free(type-tid) [<type-tid>!has[kind.parent-kinds]then[yes]]
+\function kport.parent-kind-ok(type-tid, host-type) [function[kport.parent-free],<type-tid>] ~[function[kind.parent-kinds-include],<type-tid>,<host-type>then[yes]]
+\function kport.ref-type-ok(type-tid, host-type) [function[kind.ref-types],<type-tid>,[parent]count[]match[0]then[yes]] ~[function[kind.ref-types],<type-tid>,[parent]match<host-type>then[yes]]
+\function kport.parent-ok(type-tid, host) [function[kind.field-idx],<type-tid>,[parent]!is[blank]] :map[<host>get[kind.type]else[]] :filter[function[kport.parent-kind-ok],<type-tid>,<currentTiddler>] :filter[function[kport.ref-type-ok],<type-tid>,<currentTiddler>] :then[[yes]]
+\function kport.on(config) [<config>get[text]trim[]else[yes]!match[no]then[yes]]
