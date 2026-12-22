@@ -2,4 +2,5 @@ title: $:/plugins/rimir/kind-outline-port/changelog
 type: text/vnd.tiddlywiki
 
 |!Version |!Date |!Changes |
+|0.0.2 |2026-12-22 |The part overlay's port handle sits on the overlay's right border and shows while the mouse is over the overlay, like on a tiddler. |
 |0.0.1 |2026-12-22 |First version: //Externalize as <kind>// in outline's block menu (created through kind: title formula, defaults, caption from the first line, parent = the host where the kind allows it; one undo step), kind's field bar and the ports handle in the part overlay, labels on typed parts. |

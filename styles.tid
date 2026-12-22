@@ -10,10 +10,17 @@ type: text/vnd.tiddlywiki
 	float: none;
 }
 
-/* The port handle in the overlay title bar: in the flow, not at a tiddler frame's edge */
+/* The port handle of a part overlay: on the overlay's right border at the height of its title bar (the sticky bar is
+   its containing block and spans the overlay's width), shown while the mouse is over that overlay, like on a tiddler.
+   Like a tiddler's, the handle stays while the mouse is over an overlay nested in it; a nested overlay's handle shows
+   only while the mouse is over that one. */
 .rr-ol-overlay-bar .ports-handle--overlay {
-	position: static;
-	margin-left: 0.3em;
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+.rr-ol-overlay:hover .ports-handle--overlay:not(.rr-ol-overlay:not(:hover) *) {
+	opacity: 1;
 }
 
 .kport-label-icon:empty {

@@ -13,6 +13,6 @@ Turn parts of an outline (meeting notes, say) into kind instances and work on th
 </$fill></$transclude>
 
 <$transclude $variable="rr-settings-section" title="Display"><$fill $name="body">
-<$transclude $variable="rr-settings-row" label="Bar in the part overlay" hint="On (default): Shift-Enter on a part shows kind's field bar (type, fields, spawn, Connections) and, with ports, the port handle in the overlay's title bar."><$fill $name="body"><$macrocall $name="rr-config-checkbox" tid="$:/config/rimir/kind-outline-port/overlay-bar" label="Show kind's bar in the overlay" default="yes"/></$fill></$transclude>
+<$transclude $variable="rr-settings-row" label="Bar in the part overlay" hint="On (default): Shift-Enter on a part shows kind's field bar (type, fields, spawn, Connections) and, with ports, the port handle on the overlay's right border."><$fill $name="body"><$macrocall $name="rr-config-checkbox" tid="$:/config/rimir/kind-outline-port/overlay-bar" label="Show kind's bar in the overlay" default="yes"/></$fill></$transclude>
 <$transclude $variable="rr-settings-row" label="Labels on parts" hint="On (default): a part that is a kind instance shows a small label (kind icon and caption, its stream-field values) at its right, also while just reading."><$fill $name="body"><$macrocall $name="rr-config-checkbox" tid="$:/config/rimir/kind-outline-port/labels" label="Show labels on typed parts" default="yes"/></$fill></$transclude>
 </$fill></$transclude>
